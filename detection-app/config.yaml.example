@@ -1,0 +1,34 @@
+# Example configuration file for the detection app
+# Copy this to config.yaml and fill in your actual values
+
+# REQUIRED: RTSP camera stream URL with credentials
+rtsp_url: "rtsp://username:password@your-ip:554/stream1"
+
+# REQUIRED: Fixed point coordinates for distance-based detection
+fixed_point:
+  x: 400  # X coordinate (pixels)
+  y: 800  # Y coordinate (pixels)
+
+# REQUIRED: Timeout in seconds for stopping detection when no labels are detected
+no_detection_timeout: 30
+
+# OPTIONAL: Log level for application logging (DEBUG, INFO, WARNING, ERROR)
+log_level: "INFO"
+
+# OPTIONAL: Prediction threshold for cat classification (0.0-1.0, higher = more confident)
+prediction_threshold: 0.95
+
+# OPTIONAL: Detector confidence threshold for YOLO (0.0-1.0, higher = more confident)
+detector_confidence: 0.25
+
+# REQUIRED: Home Assistant integration settings
+homeassistant:
+  url: "http://your-homeassistant-url:8123"  # Home Assistant instance URL
+  token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."  # Long-lived access token (Settings → Developer Tools → Long-Lived Access Tokens)
+  cover_entity: "cover.your_entity_id"  # Cover entity ID to control (e.g., cover.pet_food_flapper)
+
+# REQUIRED: Cooldown settings to prevent rapid action cycles
+cooldown:
+  cycle_threshold: 3  # Number of open/close cycles to trigger cooldown
+  time_window: 300    # Time window in seconds to check for cycles (5 minutes)
+  duration: 300       # Cooldown duration in seconds (5 minutes)

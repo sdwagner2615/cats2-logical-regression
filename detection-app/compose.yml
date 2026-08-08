@@ -1,0 +1,16 @@
+services:
+  flapper-detection:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flapper-detection
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+opencv-python~=4.10.0
+torch
+torchvision
+pyyaml
+numpy<2
+ultralytics
+timm
+scikit-learn
+joblib
+requests
+pillow>=10.3.0
