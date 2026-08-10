@@ -4,6 +4,8 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: flapper-detection
+    #environment:
+    #  - LOG_LEVEL=DEBUG
     ports:
       - "8000:8000"
     restart: unless-stopped

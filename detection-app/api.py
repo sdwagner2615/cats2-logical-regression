@@ -210,8 +210,10 @@ def detection_loop():
                     continue
 
                 detections.append((predicted_name, probability, x1, y1, x2, y2))
-
         if detections:
+            yolo_labels = [result.names[int(box.cls[0])] for result in results for box in result.boxes]
+            logger.info(f"Yolo Labels: {yolo_labels}")
+            logger.debug(f"Detections: {detections}")
             if not running:
                 running = True
                 logger.info("Detection started due to new detection")
