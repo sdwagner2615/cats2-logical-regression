@@ -190,7 +190,7 @@ def detection_loop():
             continue
 
         _model_start = time.time()
-        results = yolo_model(_current_frame, stream=False, conf=detector_confidence, classes=[16], imgsz=640)
+        results = yolo_model(_current_frame, stream=False, conf=detector_confidence, classes=[15], imgsz=640)
         logger.debug(f"Model inference time: {time.time() - _model_start:.3f} seconds")
 
         detections = []
