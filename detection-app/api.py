@@ -52,7 +52,7 @@ except Exception:
     pass
 
 # Load YOLO and classifier models
-prediction_threshold = float(config.get('prediction_threshold', 0.95))
+prediction_threshold = float(config.get('prediction_threshold', 0.98))
 detector_confidence = float(config.get('detector_confidence', 0.25))
 
 logger.info("Loading YOLO11 detector")
